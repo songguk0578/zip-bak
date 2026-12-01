@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일정안내 및 신청 — 집 밖의 숲</title>
+<meta name="description" content="이번엔 어디서 만날까요. 모임 일정을 보고 바로 신청해요.">
+<link rel="canonical" href="https://songguk0578.github.io/zip-bak/schedule.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBF8F5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집 밖의 숲">
+<meta property="og:title" content="일정안내 및 신청 — 집 밖의 숲">
+<meta property="og:description" content="회원들이 직접 기획한 모임이에요. 아무 말 없이 있다가 가도 괜찮아요.">
+<meta property="og:image" content="https://songguk0578.github.io/zip-bak/assets/og.png">
+<meta property="og:url" content="https://songguk0578.github.io/zip-bak/schedule.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top g" id="top">
+  <div class="w">
+    <div class="left">
+      <a class="wm" href="index.html"><i aria-hidden="true"></i>집 밖의 숲</a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="about.html">소개</a><a href="program.html">프로그램</a><a href="schedule.html" aria-current="page">일정안내 및 신청</a><a href="partners.html">함께하는 곳</a><a href="resources.html">자료실</a><a href="records.html">기록</a><a href="start.html">시작하기</a>
+      </nav>
+    </div>
+    <div class="right">
+      <a class="btn pri sm" href="start.html">신청하기</a>
+      <button type="button" class="btn out sm menuBtn" id="menuBtn" aria-expanded="false" aria-controls="mnav"><svg class="ic" aria-hidden="true"><use href="#i-menu"></use></svg><span>메뉴</span></button>
+    </div>
+  </div>
+  <nav class="mnav g" id="mnav" aria-label="모바일 메뉴" hidden>
+    <ul>
+      <li><a href="about.html">소개</a></li><li><a href="program.html">프로그램</a></li><li><a href="schedule.html" aria-current="page">일정안내 및 신청</a></li><li><a href="partners.html">함께하는 곳</a></li><li><a href="resources.html">자료실</a></li><li><a href="records.html">기록</a></li><li><a href="start.html">시작하기</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="blk first g" id="schedule" aria-labelledby="h-schedule">
+    <div class="w-n">
+      <div class="hd"><span class="eb">일정안내 및 신청</span><h2 id="h-schedule">이번엔 어디서 만날까요</h2><p>회원들이 직접 기획한 모임이에요. 아무 말 없이 있다가 가도 괜찮아요.</p></div>
+      <div id="scheduleList" class="series" aria-live="polite" aria-busy="true">
+        <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="sr-only">일정을 불러오고 있어요…</p>
+      </div>
+
+      <div class="formwrap" id="aFormWrap" hidden>
+        <form class="form" id="formA" novalidate aria-label="A. 모임에 와 보기 신청">
+          <h3>모임에 와 보기</h3>
+          <input type="hidden" name="eventId">
+          <label class="hp" for="aWebsite">주소 (작성하지 마세요)</label>
+          <input class="hp" id="aWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="f"><span class="lbl">선택한 모임</span><p class="picked" id="aEventSummary"></p></div>
+          <div class="f"><label for="aNick">ZEP에서 쓸 별명 <span class="req">필수</span></label><input id="aNick" name="nickname" maxlength="12" placeholder="모임 안에서 불리고 싶은 이름이면 무엇이든 좋아요" aria-required="true"><span class="hint">12자 이내</span><span class="ferr" data-err="nickname"></span></div>
+          <div class="f"><label for="aMethod">담당자 연락을 받고 싶나요?</label>
+            <select id="aMethod" name="method"><option value="없음">괜찮아요, 링크만 주세요</option><option value="문자">문자로</option><option value="이메일">이메일로</option></select>
+            <span class="ferr" data-err="method"></span>
+          </div>
+          <div class="f"><label for="aContact">연락처 <span class="opt">연락을 원할 때</span></label><input id="aContact" name="contact" placeholder="휴대폰 번호 또는 이메일"><span class="hint">모임 하루 전 안내 한 번만 연락드려요.</span><span class="ferr" data-err="contact"></span></div>
+          <div class="f"><label for="aMsg">하고 싶은 말 <span class="opt">선택, 300자</span></label><textarea id="aMsg" name="message" maxlength="300"></textarea></div>
+          <details class="consent"><summary>[필수] 개인정보 수집·이용 내용 보기</summary>
+            <table><tr><th>수집 항목</th><td>별명, 참여 모임, (선택) 연락처, 하고 싶은 말</td></tr><tr><th>목적</th><td>모임 참여 안내, 대기 연락</td></tr><tr><th>보유 기간</th><td>사업 종료 후 3년</td></tr></table>
+          </details>
+          <label class="chk"><input type="checkbox" name="agree" aria-required="true"><span><b>[필수]</b> 개인정보 수집·이용에 동의해요. <a href="privacy.html" target="_blank" rel="noopener">방침 보기</a></span></label>
+          <span class="ferr" data-err="agree"></span>
+          <button class="btn pri" type="submit">신청 보내기</button>
+        </form>
+        <div class="result" id="aResult" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="pager g" aria-label="다음 페이지">
+  <div class="w">
+    <a href="program.html"><span>← 이전</span><b>프로그램</b></a>
+    <a class="next" href="check.html"><span>다음 →</span><b>요즘 나의 일상 체크</b></a>
+  </div>
+</nav>
+
+<footer class="g">
+  <div class="w">
+    <span class="logos"><img src="assets/haeundae.png" alt="해운대구"><img src="assets/logo.png" alt="송국클럽하우스"></span>
+    <div class="cols">
+      <div><b>운영</b>송국클럽하우스 · 정신재활시설<br>해운대구 우동1로 57 대영빌딩 2·3층</div>
+      <div><b>문의</b><span data-bind="phone">051-747-0578</span><br>songguk0578@hanmail.net</div>
+      <div><b>안내</b><a href="privacy.html">개인정보처리방침</a><br><a href="org.html#faq">자주 묻는 질문</a><br><a href="org.html">오시는 길·문의</a><br>협력 해운대구</div>
+    </div>
+    <p class="help"><b>지금 위기라면</b> 자살예방상담 109 · 정신건강위기상담 1577-0199 (24시간)</p>
+  </div>
+</footer>
+
+<button type="button" class="toTop" id="toTop" aria-label="맨 위로" hidden><svg class="ic" aria-hidden="true"><use href="#i-up"></use></svg></button>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
