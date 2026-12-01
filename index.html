@@ -847,7 +847,7 @@ footer .help b { color: var(--warn); }
     <div class="cols">
       <div><b>운영</b>송국클럽하우스 · 정신재활시설<br>해운대구 우동1로 57 대영빌딩 2·3층</div>
       <div><b>문의</b><span data-bind="phone">051-747-0578</span><br>songguk0578@hanmail.net</div>
-      <div><b>안내</b><a href="privacy.html">개인정보처리방침</a><br>협력 해운대구</div>
+      <div><b>안내</b><a href="privacy.html">개인정보처리방침</a><br><a href="#faq">자주 묻는 질문</a><br><a href="#org">오시는 길·문의</a><br>협력 해운대구</div>
     </div>
     <p class="help"><b>지금 위기라면</b> 자살예방상담 109 · 정신건강위기상담 1577-0199 (24시간)</p>
   </div>
@@ -903,6 +903,33 @@ footer .help b { color: var(--warn); }
     qsa('[data-err]', form).forEach(function (e) { e.textContent = ''; });
     var n = form.querySelector('.netnote'); if (n) n.remove();
     var m = form.querySelector('.msgnote'); if (m) m.remove();
+  }
+  function wireFieldErrors(form) {
+    qsa('[data-err]', form).forEach(function (span) {
+      var name = span.getAttribute('data-err');
+      var el = form.elements[name];
+      if (!el) return;
+      var id = el.id ? (el.id + 'Err') : (form.id + '-' + name + '-err');
+      span.id = id;
+      el.setAttribute('aria-describedby', id);
+    });
+  }
+  function focusFirstInvalid(form) {
+    var bad = qsa('[data-err]', form).filter(function (s) { return s.textContent; })[0];
+    var el = bad && form.elements[bad.getAttribute('data-err')];
+    if (el && el.focus) el.focus();
+  }
+  qsa('form.form').forEach(wireFieldErrors);
+  function wireContactBlur(form, methodKindFn) {
+    var el = form.elements['contact'];
+    if (!el) return;
+    el.addEventListener('blur', function () {
+      var value = val(form, 'contact');
+      if (!value) { setErr(form, 'contact', ''); return; }
+      var kind = methodKindFn(form);
+      if (!kind) { setErr(form, 'contact', ''); return; }
+      if (checkContactField(form, kind, value)) setErr(form, 'contact', '');
+    });
   }
   function checkContactField(form, methodKind, value) {
     if (!value) { setErr(form, 'contact', '연락처를 적어 주세요.'); return false; }
@@ -1119,6 +1146,7 @@ footer .help b { color: var(--warn); }
   });
   (function () {
     var form = document.getElementById('formA');
+    wireContactBlur(form, function (f) { var m = val(f, 'method'); return m === '없음' ? '' : m; });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       clearErrs(form);
@@ -1129,7 +1157,7 @@ footer .help b { color: var(--warn); }
       if (!nickname) { setErr(form, 'nickname', '별명을 적어 주세요.'); ok = false; }
       if (method !== '없음') { if (!checkContactField(form, method, contact)) ok = false; }
       if (!checked(form, 'agree')) { setErr(form, 'agree', '동의해야 보낼 수 있어요.'); ok = false; }
-      if (!ok) return;
+      if (!ok) { focusFirstInvalid(form); return; }
       var payload = { type: 'A', from: fromParam(), website: val(form, 'website'), nickname: nickname, eventId: val(form, 'eventId'), method: method, contact: contact, message: val(form, 'message'), agree: checked(form, 'agree'), health: false };
       setSubmitting(form, true);
       fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) }).then(function (r) { return r.json(); }).then(function (data) {
@@ -1156,6 +1184,7 @@ footer .help b { color: var(--warn); }
   }
   function bindApplicationForm(form, type) {
     bindFamilyToggle(form);
+    wireContactBlur(form, function (f) { var m = val(f, 'method'); return m ? (m === '이메일' ? '이메일' : '문자') : ''; });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       clearErrs(form);
@@ -1187,7 +1216,7 @@ footer .help b { color: var(--warn); }
         if (!time) { setErr(form, 'time', '편한 시간을 선택해 주세요.'); ok = false; }
       }
       if (!agree) { setErr(form, 'agree', '동의해야 보낼 수 있어요.'); ok = false; }
-      if (!ok) return;
+      if (!ok) { focusFirstInvalid(form); return; }
 
       var payload = { type: type, from: fromParam(), website: val(form, 'website'), applicant: who, personName: personName, eligible: eligible, applicantName: applicantName, relation: relation, aware: aware, method: method, contact: contact, time: time, counselWay: counselWay, message: message, agree: agree, health: health };
       setSubmitting(form, true);
@@ -1220,6 +1249,7 @@ footer .help b { color: var(--warn); }
   /* ---------- D form ---------- */
   (function () {
     var form = document.getElementById('formD');
+    wireContactBlur(form, function (f) { var v = val(f, 'contact'); return v.indexOf('@') >= 0 ? '이메일' : '문자'; });
     form.addEventListener('focusin', function () { trackOnce('open_D'); }, { once: true });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -1236,7 +1266,7 @@ footer .help b { color: var(--warn); }
         if (!checkContactField(form, kind, contact)) ok = false;
       }
       if (!agree) { setErr(form, 'agree', '동의해야 보낼 수 있어요.'); ok = false; }
-      if (!ok) return;
+      if (!ok) { focusFirstInvalid(form); return; }
       var payload = { type: 'D', from: fromParam(), website: val(form, 'website'), name: name, story: story, contact: contact, agree: agree, health: health };
       setSubmitting(form, true);
       fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) }).then(function (r) { return r.json(); }).then(function (data) {
