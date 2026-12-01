@@ -169,6 +169,26 @@
     var bandLink = document.getElementById('bandLink'); if (bandLink && s.band) bandLink.href = s.band;
     var zepGuideLink = document.getElementById('zepGuideLink'); if (zepGuideLink && s.zepGuide) zepGuideLink.href = s.zepGuide;
   }
+  /* 스크롤 리빌: 화면에 들어올 때 살짝 떠오름. 정적 요소와, 나중에 fetch로 채워지는 목록 둘 다에서 호출 */
+  var revealIO = null;
+  function revealNew(root) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    if (!revealIO) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('inview'); revealIO.unobserve(entry.target); }
+        });
+      }, { threshold: 0.15 });
+    }
+    var els = root.querySelectorAll('.hd, .nums > div, .hubCard, .door, .path, .partner, .ev, .res, .rec');
+    els.forEach(function (el, i) {
+      if (el.classList.contains('reveal')) return;
+      el.classList.add('reveal');
+      el.style.transitionDelay = (Math.min(i % 6, 5) * 60) + 'ms';
+      revealIO.observe(el);
+    });
+  }
   function renderEvents(events) {
     var wrap = document.getElementById('scheduleList');
     if (!wrap) return;
@@ -217,6 +237,7 @@
       html += '</div>';
     });
     wrap.innerHTML = html;
+    revealNew(wrap);
   }
   function updateBadge(events) {
     var t = document.getElementById('heroBadgeText'), b = document.getElementById('heroBadge');
@@ -240,6 +261,7 @@
     wrap.innerHTML = records.map(function (r) {
       return '<a class="rec" href="' + escapeHtml(r.url || '#') + '" target="_blank" rel="noopener"><span class="date">' + escapeHtml(r.date || '') + '</span><b>' + escapeHtml(r.title || '') + '</b><span class="sum">' + escapeHtml(r.summary || '') + '</span></a>';
     }).join('');
+    revealNew(wrap);
   }
   function renderPartners(partners) {
     var wrap = document.getElementById('partnersList');
@@ -251,6 +273,7 @@
         + (p.url ? ('<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener">자세히 보기</a>') : '')
         + '</div>';
     }).join('');
+    revealNew(wrap);
   }
   function applyAccepting(accepting) {
     [['openB', 'closedB'], ['openC', 'closedC']].forEach(function (pair) {
@@ -452,6 +475,9 @@
 
   document.addEventListener('DOMContentLoaded', loadContent);
   if (document.readyState !== 'loading') loadContent();
+
+  /* 정적 요소(히어로 섹션 제목, 허브 카드 등)는 페이지 로드 시점에 바로 관찰 시작 */
+  revealNew(document);
 })();
 
 (function () {
