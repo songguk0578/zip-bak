@@ -572,7 +572,7 @@ footer .help b { color: var(--warn); }
           <label class="hp" for="aWebsite">주소 (작성하지 마세요)</label>
           <input class="hp" id="aWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="f"><span class="lbl">선택한 모임</span><p class="picked" id="aEventSummary"></p></div>
-          <div class="f"><label for="aNick">ZEP에서 쓸 별명 <span class="req">필수</span></label><input id="aNick" name="nickname" maxlength="12" placeholder="모임 안에서 불리고 싶은 이름이면 무엇이든 좋아요"><span class="hint">12자 이내</span><span class="ferr" data-err="nickname"></span></div>
+          <div class="f"><label for="aNick">ZEP에서 쓸 별명 <span class="req">필수</span></label><input id="aNick" name="nickname" maxlength="12" placeholder="모임 안에서 불리고 싶은 이름이면 무엇이든 좋아요" aria-required="true"><span class="hint">12자 이내</span><span class="ferr" data-err="nickname"></span></div>
           <div class="f"><label for="aMethod">담당자 연락을 받고 싶나요?</label>
             <select id="aMethod" name="method"><option value="없음">괜찮아요, 링크만 주세요</option><option value="문자">문자로</option><option value="이메일">이메일로</option></select>
             <span class="ferr" data-err="method"></span>
@@ -582,7 +582,7 @@ footer .help b { color: var(--warn); }
           <details class="consent"><summary>[필수] 개인정보 수집·이용 내용 보기</summary>
             <table><tr><th>수집 항목</th><td>별명, 참여 모임, (선택) 연락처, 하고 싶은 말</td></tr><tr><th>목적</th><td>모임 참여 안내, 대기 연락</td></tr><tr><th>보유 기간</th><td>사업 종료 후 3년</td></tr></table>
           </details>
-          <label class="chk"><input type="checkbox" name="agree"><span><b>[필수]</b> 개인정보 수집·이용에 동의해요. <a href="privacy.html" target="_blank" rel="noopener">방침 보기</a></span></label>
+          <label class="chk"><input type="checkbox" name="agree" aria-required="true"><span><b>[필수]</b> 개인정보 수집·이용에 동의해요. <a href="privacy.html" target="_blank" rel="noopener">방침 보기</a></span></label>
           <span class="ferr" data-err="agree"></span>
           <button class="btn pri" type="submit">신청 보내기</button>
         </form>
@@ -661,11 +661,11 @@ footer .help b { color: var(--warn); }
           <div class="f"><label for="bApplicant">누가 신청하나요?</label>
             <select id="bApplicant" name="applicant"><option value="본인">본인이에요</option><option value="가족·지인">가족·지인이에요</option></select>
           </div>
-          <div class="f"><label for="bPerson">당사자 이름 <span class="req">필수</span></label><input id="bPerson" name="personName"><span class="ferr" data-err="personName"></span></div>
+          <div class="f"><label for="bPerson">당사자 이름 <span class="req">필수</span></label><input id="bPerson" name="personName" aria-required="true"><span class="ferr" data-err="personName"></span></div>
           <label class="chk"><input type="checkbox" name="eligible" id="bEligible"><span>당사자는 <span data-bind="targetLine">만 19~39세이고 부산에 살아요</span>.</span></label>
           <span class="ferr" data-err="eligible"></span>
           <div class="familyOnly" hidden>
-            <div class="f"><label for="bApplicantName">신청하는 분 이름</label><input id="bApplicantName" name="applicantName"><span class="ferr" data-err="applicantName"></span></div>
+            <div class="f"><label for="bApplicantName">신청하는 분 이름</label><input id="bApplicantName" name="applicantName" autocomplete="name"><span class="ferr" data-err="applicantName"></span></div>
             <div class="f"><label for="bRelation">당사자와의 관계</label>
               <select id="bRelation" name="relation"><option value="">선택해 주세요</option><option>부모</option><option>형제자매</option><option>배우자</option><option>친구</option><option>기관 실무자</option><option>기타</option></select>
               <span class="ferr" data-err="relation"></span>
@@ -676,10 +676,10 @@ footer .help b { color: var(--warn); }
             </div>
           </div>
           <div class="f"><label for="bMethod">연락 방법 <span class="req">필수</span></label>
-            <select id="bMethod" name="method"><option value="">선택해 주세요</option><option value="문자">문자</option><option value="전화">전화</option><option value="이메일">이메일</option></select>
+            <select id="bMethod" name="method" aria-required="true"><option value="">선택해 주세요</option><option value="문자">문자</option><option value="전화">전화</option><option value="이메일">이메일</option></select>
             <span class="ferr" data-err="method"></span>
           </div>
-          <div class="f"><label for="bContact">연락처 <span class="req">필수</span></label><input id="bContact" name="contact"><span class="hint">가족·지인일 때는 신청하는 분의 연락처예요.</span><span class="ferr" data-err="contact"></span></div>
+          <div class="f"><label for="bContact">연락처 <span class="req">필수</span></label><input id="bContact" name="contact" aria-required="true"><span class="hint">가족·지인일 때는 신청하는 분의 연락처예요.</span><span class="ferr" data-err="contact"></span></div>
           <div class="f"><label for="bTime">연락받기 편한 시간 <span class="opt">선택</span></label>
             <select id="bTime" name="time"><option value="">상관없어요</option><option>오전</option><option>오후</option><option>저녁</option></select>
           </div>
@@ -688,7 +688,7 @@ footer .help b { color: var(--warn); }
           <details class="consent"><summary>[필수] 개인정보 수집·이용 내용 보기</summary>
             <table><tr><th>수집 항목</th><td>당사자 이름, 대상 확인, 연락 방법·연락처, 연락 시간, 하고 싶은 말 / (대리) 신청자 이름, 관계, 당사자 인지 여부</td></tr><tr><th>목적</th><td>참여 상담과 연락</td></tr><tr><th>보유 기간</th><td>사업 종료 후 3년</td></tr></table>
           </details>
-          <label class="chk"><input type="checkbox" name="agree"><span><b>[필수]</b> 개인정보 수집·이용에 동의해요. <a href="privacy.html" target="_blank" rel="noopener">방침 보기</a></span></label>
+          <label class="chk"><input type="checkbox" name="agree" aria-required="true"><span><b>[필수]</b> 개인정보 수집·이용에 동의해요. <a href="privacy.html" target="_blank" rel="noopener">방침 보기</a></span></label>
           <span class="ferr" data-err="agree"></span>
           <p class="hint">대상에 해당하지 않으면: <span data-bind="outside1"></span> / <span data-bind="outside2"></span></p>
           <button class="btn pri" type="submit">신청 보내기</button>
@@ -705,9 +705,9 @@ footer .help b { color: var(--warn); }
           <div class="f"><label for="cApplicant">누가 신청하나요?</label>
             <select id="cApplicant" name="applicant"><option value="본인">본인이에요</option><option value="가족·지인">가족·지인이에요</option></select>
           </div>
-          <div class="f"><label for="cPerson">당사자 이름 <span class="req">필수</span></label><input id="cPerson" name="personName"><span class="ferr" data-err="personName"></span></div>
+          <div class="f"><label for="cPerson">당사자 이름 <span class="req">필수</span></label><input id="cPerson" name="personName" aria-required="true"><span class="ferr" data-err="personName"></span></div>
           <div class="familyOnly" hidden>
-            <div class="f"><label for="cApplicantName">신청하는 분 이름</label><input id="cApplicantName" name="applicantName"><span class="ferr" data-err="applicantName"></span></div>
+            <div class="f"><label for="cApplicantName">신청하는 분 이름</label><input id="cApplicantName" name="applicantName" autocomplete="name"><span class="ferr" data-err="applicantName"></span></div>
             <div class="f"><label for="cRelation">당사자와의 관계</label>
               <select id="cRelation" name="relation"><option value="">선택해 주세요</option><option>부모</option><option>형제자매</option><option>배우자</option><option>친구</option><option>기관 실무자</option><option>기타</option></select>
               <span class="ferr" data-err="relation"></span>
@@ -717,21 +717,21 @@ footer .help b { color: var(--warn); }
             </div>
           </div>
           <div class="f"><label for="cWay">희망 상담 방식 <span class="req">필수</span></label>
-            <select id="cWay" name="counselWay"><option value="">선택해 주세요</option><option value="방문">방문</option><option value="전화">전화</option><option value="온라인">온라인</option></select>
+            <select id="cWay" name="counselWay" aria-required="true"><option value="">선택해 주세요</option><option value="방문">방문</option><option value="전화">전화</option><option value="온라인">온라인</option></select>
             <span class="ferr" data-err="counselWay"></span>
           </div>
           <div class="f"><label for="cMethod">연락 방법 <span class="req">필수</span></label>
-            <select id="cMethod" name="method"><option value="">선택해 주세요</option><option value="문자">문자</option><option value="전화">전화</option><option value="이메일">이메일</option></select>
+            <select id="cMethod" name="method" aria-required="true"><option value="">선택해 주세요</option><option value="문자">문자</option><option value="전화">전화</option><option value="이메일">이메일</option></select>
             <span class="ferr" data-err="method"></span>
           </div>
-          <div class="f"><label for="cContact">연락처 <span class="req">필수</span></label><input id="cContact" name="contact"><span class="ferr" data-err="contact"></span></div>
+          <div class="f"><label for="cContact">연락처 <span class="req">필수</span></label><input id="cContact" name="contact" aria-required="true"><span class="ferr" data-err="contact"></span></div>
           <div class="f"><label for="cTime">연락받기 편한 시간 <span class="req">필수</span></label>
-            <select id="cTime" name="time"><option value="">선택해 주세요</option><option>오전</option><option>오후</option><option>저녁</option><option>상관없어요</option></select>
+            <select id="cTime" name="time" aria-required="true"><option value="">선택해 주세요</option><option>오전</option><option>오후</option><option>저녁</option><option>상관없어요</option></select>
             <span class="ferr" data-err="time"></span>
           </div>
           <div class="f"><label for="cMsg">하고 싶은 말 <span class="opt">선택, 300자</span></label><textarea id="cMsg" name="message" maxlength="300"></textarea></div>
           <label class="chk"><input type="checkbox" name="health"><span><b>[선택]</b> 건강에 관한 이야기를 적어도 될까요? 답장과 상담 연결에만 쓰고 사업 종료 후 3년이 지나면 지워요.</span></label>
-          <label class="chk"><input type="checkbox" name="agree"><span><b>[필수]</b> 개인정보 수집·이용에 동의해요. <a href="privacy.html" target="_blank" rel="noopener">방침 보기</a></span></label>
+          <label class="chk"><input type="checkbox" name="agree" aria-required="true"><span><b>[필수]</b> 개인정보 수집·이용에 동의해요. <a href="privacy.html" target="_blank" rel="noopener">방침 보기</a></span></label>
           <span class="ferr" data-err="agree"></span>
           <button class="btn pri" type="submit">신청 보내기</button>
         </form>
@@ -793,9 +793,9 @@ footer .help b { color: var(--warn); }
             <label class="hp" for="dWebsite">주소 (작성하지 마세요)</label>
             <input class="hp" id="dWebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="f"><label for="dName">불러 드릴 이름 <span class="opt">선택</span></label><input id="dName" name="name" maxlength="12" placeholder="별명도 좋아요"></div>
-            <div class="f"><label for="dText">남기고 싶은 이야기 <span class="req">필수</span></label><textarea id="dText" name="story" maxlength="1000" placeholder="예: 집에 있는 시간이 길어졌는데, 이런 모임에 가도 될지 모르겠어요."></textarea><span class="hint">1,000자까지. 건강에 관한 이야기는 꼭 필요한 만큼만 적어 주세요.</span><span class="ferr" data-err="story"></span></div>
+            <div class="f"><label for="dText">남기고 싶은 이야기 <span class="req">필수</span></label><textarea id="dText" name="story" maxlength="1000" placeholder="예: 집에 있는 시간이 길어졌는데, 이런 모임에 가도 될지 모르겠어요." aria-required="true"></textarea><span class="hint">1,000자까지. 건강에 관한 이야기는 꼭 필요한 만큼만 적어 주세요.</span><span class="ferr" data-err="story"></span></div>
             <div class="f"><label for="dContact">답장 받을 연락처 <span class="opt">선택</span></label><input id="dContact" name="contact" placeholder="휴대폰 번호 또는 이메일"><span class="hint">비워 두면 답장 없이 읽기만 해요.</span><span class="ferr" data-err="contact"></span></div>
-            <label class="chk"><input type="checkbox" name="agree"><span><b>[필수]</b> 개인정보 수집·이용에 동의해요. <a href="privacy.html" target="_blank" rel="noopener">방침 보기</a></span></label>
+            <label class="chk"><input type="checkbox" name="agree" aria-required="true"><span><b>[필수]</b> 개인정보 수집·이용에 동의해요. <a href="privacy.html" target="_blank" rel="noopener">방침 보기</a></span></label>
             <span class="ferr" data-err="agree"></span>
             <label class="chk"><input type="checkbox" name="health"><span><b>[선택]</b> 이야기에 건강 관련 내용이 있다면, 그 내용을 답장과 상담 연결에만 쓰는 데 동의해요.</span></label>
             <button class="btn pri" type="submit">이야기 보내기</button>
@@ -930,6 +930,19 @@ footer .help b { color: var(--warn); }
       if (!kind) { setErr(form, 'contact', ''); return; }
       if (checkContactField(form, kind, value)) setErr(form, 'contact', '');
     });
+  }
+  function wireContactKeyboard(form) {
+    var methodEl = form.elements['method'];
+    var contactEl = form.elements['contact'];
+    if (!methodEl || !contactEl) return;
+    function sync() {
+      var isEmail = methodEl.value === '이메일';
+      contactEl.type = isEmail ? 'email' : 'tel';
+      contactEl.setAttribute('inputmode', isEmail ? 'email' : 'tel');
+      contactEl.setAttribute('autocomplete', isEmail ? 'email' : 'tel');
+    }
+    methodEl.addEventListener('change', sync);
+    sync();
   }
   function checkContactField(form, methodKind, value) {
     if (!value) { setErr(form, 'contact', '연락처를 적어 주세요.'); return false; }
@@ -1147,6 +1160,7 @@ footer .help b { color: var(--warn); }
   (function () {
     var form = document.getElementById('formA');
     wireContactBlur(form, function (f) { var m = val(f, 'method'); return m === '없음' ? '' : m; });
+    wireContactKeyboard(form);
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       clearErrs(form);
@@ -1185,6 +1199,7 @@ footer .help b { color: var(--warn); }
   function bindApplicationForm(form, type) {
     bindFamilyToggle(form);
     wireContactBlur(form, function (f) { var m = val(f, 'method'); return m ? (m === '이메일' ? '이메일' : '문자') : ''; });
+    wireContactKeyboard(form);
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       clearErrs(form);
