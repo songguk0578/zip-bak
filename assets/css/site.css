@@ -115,7 +115,7 @@ a { color: inherit; }
 .hd { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
 .hd .eb { font-size: 14px; font-weight: 700; color: var(--mute); }
 .hd h2 { font-family: var(--font-serif); font-size: clamp(28px, 4.6vw, 40px); font-weight: 900; text-wrap: balance; }
-.hd p { color: var(--sub); font-size: 17px; max-width: 36em; }
+.hd p { color: var(--sub); font-size: 17px; max-width: 36em; text-align: left; align-self: flex-start; }
 .hd.left { align-items: flex-start; text-align: left; }
 .quickTags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .quickTags a { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 6px 14px; text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
@@ -346,7 +346,8 @@ a { color: inherit; }
 .faq details p { color: var(--sub); padding-bottom: 18px; max-width: 46em; font-size: 15px; }
 
 /* ===== 다음 걸음(페이지 간 이동) ===== */
-.pager { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 24px; }
+.pager { border-top: 1px solid var(--line); padding-top: 24px; }
+.pager .w { display: flex; justify-content: space-between; gap: 16px; } /* 실제 좌우 배치는 .pager가 아니라 안쪽 .w에서 일어남 */
 .pager a { text-decoration: none; display: flex; flex-direction: column; gap: 3px; max-width: 48%; }
 .pager a span { font-size: 12px; font-weight: 700; color: var(--mute); }
 .pager a b { font-size: 16px; font-weight: 900; }
@@ -354,7 +355,7 @@ a { color: inherit; }
 .pager .next { text-align: right; align-items: flex-end; margin-left: auto; }
 @media (max-width: 480px) {
   /* 좁은 화면에서 48% 폭에 긴 제목이 들어가면 단어가 한 줄씩 쪼개져 보이던 문제 수정 */
-  .pager { flex-direction: column; align-items: stretch; gap: 20px; }
+  .pager .w { flex-direction: column; align-items: stretch; gap: 20px; }
   .pager a, .pager .next { max-width: 100%; margin-left: 0; }
 }
 
