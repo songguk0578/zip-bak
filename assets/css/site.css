@@ -65,16 +65,15 @@ a { color: inherit; }
 /* ===== 첫 화면 ===== */
 .hero { text-align: center; background:
   linear-gradient(to bottom, var(--bg) 0, rgba(251,248,245,0) 7%, rgba(251,248,245,0) 82%, var(--bg) 100%),
-  var(--bg) url(assets/forest.webp) center bottom / cover no-repeat; min-height: min(58vw, 780px); }
+  var(--bg) url(../forest.webp) center bottom / cover no-repeat; min-height: min(58vw, 780px); }
 .hero .w-n { padding-block: clamp(56px, 7vw, 96px) clamp(170px, 19vw, 300px); display: flex; flex-direction: column; align-items: center; gap: 22px; }
 /* 태블릿: 그림 전체 폭을 보여 양옆 나무·사람이 잘리지 않게 */
 @media (min-width: 721px) and (max-width: 1100px) {
   .hero { background-size: 100% 56.3vw, 100% auto; background-position: center bottom, center bottom; min-height: calc(56.3vw + 180px); }
 }
-/* 휴대폰: 세로 화면에서는 그림 양옆(나무·사람)이 잘려 어색하므로 그림을 빼고 크림 바탕만 */
+/* 휴대폰: 그림을 자르지 않고 전체 폭 기준으로 줄여서 글 아래에 그대로 보여줌(2026-12-01) */
 @media (max-width: 720px) {
-  .hero { background: var(--bg); min-height: 0; }
-  .hero .w-n { padding-bottom: 40px; }
+  .hero { background-size: 100% 56.3vw, 100% auto; background-position: center bottom, center bottom; min-height: calc(56.3vw + 120px); }
 }
 .badge { display: inline-flex; align-items: center; gap: 10px; background: var(--pri); color: var(--onpri); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 14px 6px 6px; border-radius: 999px; max-width: 100%; }
 .badge em { font-style: normal; background: var(--onpri); color: var(--pri); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; flex: none; }
