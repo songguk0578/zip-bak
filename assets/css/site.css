@@ -352,6 +352,11 @@ a { color: inherit; }
 .pager a b { font-size: 16px; font-weight: 900; }
 .pager a:hover b { color: var(--accent); }
 .pager .next { text-align: right; align-items: flex-end; margin-left: auto; }
+@media (max-width: 480px) {
+  /* 좁은 화면에서 48% 폭에 긴 제목이 들어가면 단어가 한 줄씩 쪼개져 보이던 문제 수정 */
+  .pager { flex-direction: column; align-items: stretch; gap: 20px; }
+  .pager a, .pager .next { max-width: 100%; margin-left: 0; }
+}
 
 /* ===== 하단 ===== */
 footer { border-top: 1px solid var(--line); background: var(--soft); }
