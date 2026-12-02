@@ -101,12 +101,12 @@
   }
   function showMessage(form, title, body) {
     var note = form.querySelector('.msgnote');
-    if (!note) { note = document.createElement('div'); note.className = 'msgnote'; form.appendChild(note); }
+    if (!note) { note = document.createElement('div'); note.className = 'msgnote'; note.setAttribute('role', 'alert'); form.appendChild(note); }
     note.innerHTML = '<b>' + escapeHtml(title) + '</b><p>' + escapeHtml(body || '') + '</p>';
   }
   function showNetworkError(form) {
     var note = form.querySelector('.netnote');
-    if (!note) { note = document.createElement('div'); note.className = 'netnote'; form.appendChild(note); }
+    if (!note) { note = document.createElement('div'); note.className = 'netnote'; note.setAttribute('role', 'alert'); form.appendChild(note); }
     note.innerHTML = '<b>보내지 못했어요</b><p>인터넷 연결이 잠깐 끊긴 것 같아요. 적은 내용은 그대로 있으니 다시 보내 주세요. 계속 안 되면 ' + escapeHtml(DATA.settings.phone || '') + '로 연락해 주세요.</p>';
   }
   function applyFieldErrors(form, fields) {

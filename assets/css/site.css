@@ -113,7 +113,7 @@ a { color: inherit; }
 .blk > .w, .blk > .w-n { display: flex; flex-direction: column; gap: 32px; }
 .hd { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
 .hd .eb { font-size: 14px; font-weight: 700; color: var(--mute); }
-.hd h2 { font-family: var(--font-serif); font-size: clamp(28px, 4.6vw, 40px); font-weight: 900; text-wrap: balance; }
+.hd h1, .hd h2 { font-family: var(--font-serif); font-size: clamp(28px, 4.6vw, 40px); font-weight: 900; text-wrap: balance; }
 .hd p { color: var(--sub); font-size: 17px; max-width: 36em; text-align: left; align-self: flex-start; }
 .hd.left { align-items: flex-start; text-align: left; }
 .quickTags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
