@@ -344,20 +344,6 @@ a { color: inherit; }
 .faq summary:hover { color: var(--accent); }
 .faq details p { color: var(--sub); padding-bottom: 18px; max-width: 46em; font-size: 15px; }
 
-/* ===== 다음 걸음(페이지 간 이동) ===== */
-.pager { border-top: 1px solid var(--line); padding-top: 24px; }
-.pager .w { display: flex; justify-content: space-between; gap: 16px; } /* 실제 좌우 배치는 .pager가 아니라 안쪽 .w에서 일어남 */
-.pager a { text-decoration: none; display: flex; flex-direction: column; gap: 3px; max-width: 48%; }
-.pager a span { font-size: 12px; font-weight: 700; color: var(--mute); }
-.pager a b { font-size: 16px; font-weight: 900; }
-.pager a:hover b { color: var(--accent); }
-.pager .next { text-align: right; align-items: flex-end; margin-left: auto; }
-@media (max-width: 480px) {
-  /* 좁은 화면에서 48% 폭에 긴 제목이 들어가면 단어가 한 줄씩 쪼개져 보이던 문제 수정 */
-  .pager .w { flex-direction: column; align-items: stretch; gap: 20px; }
-  .pager a, .pager .next { max-width: 100%; margin-left: 0; }
-}
-
 /* ===== 하단 ===== */
 footer { border-top: 1px solid var(--line); background: var(--soft); }
 footer .w { padding-block: 40px 48px; display: flex; flex-direction: column; gap: 24px; }
@@ -376,7 +362,7 @@ footer .help b { color: var(--warn); }
 /* ===== 움직임: 기기에서 '동작 줄이기'를 켜지 않은 경우에만 ===== */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .btn, .nav a, .chips button, .utabs button, .door, .path, .ev, .partner, .f input, .f textarea, .f select, .rec::after, .badge, .toTop, .hubCard, .pager a { transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease; }
+  .btn, .nav a, .chips button, .utabs button, .door, .path, .ev, .partner, .f input, .f textarea, .f select, .rec::after, .badge, .toTop, .hubCard { transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease; }
   .btn.pri:hover, .badge:hover, .toTop:hover { transform: translateY(-1px); }
   .door:hover, .path:hover, .hubCard:hover { transform: translateY(-2px); }
   .rec:hover::after { transform: translateX(3px); }
