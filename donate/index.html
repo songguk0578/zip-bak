@@ -4,105 +4,211 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>송국클럽하우스 정기후원 참여하기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --y: #FFD15C; --ink: #2E2A25; --tx2: #6B6458; --line: #E4DED3; --bg2: #FBF9F4; --err: #B3261E; }
+  :root {
+    --y: #FFD15C; --y-soft: #FFF6DC; --y-line: #E9B53A;
+    --ink: #1F1C18; --tx2: #5E574C; --tx3: #8A8274;
+    --line: #E6E0D5; --field: #C9C1B1; --bg: #FAF8F4; --card: #FFFFFF;
+    --err: #B3261E; --err-bg: #FDF3F2; --ok: #2F6B3A;
+    --r: 10px;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 16px; line-height: 1.7; color: var(--ink); background: #fff; word-break: keep-all; }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 80px; }
-  h1 { font-size: 26px; line-height: 1.35; margin: 0 0 12px; }
-  .intro p { margin: 0 0 10px; color: var(--tx2); }
-  .intro p.lead { color: var(--ink); font-size: 18px; }
-  fieldset { border: 0; margin: 32px 0 0; padding: 0; min-width: 0; }
-  legend { display: block; width: 100%; font-size: 19px; font-weight: 700; padding: 14px 0 0; border-top: 2px solid var(--ink); }
-  .q { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .q > label, .q > .lab { display: block; font-weight: 600; }
-  .req { color: var(--err); font-weight: 400; font-size: 14px; margin-left: 4px; }
-  .help { display: block; font-size: 14px; color: var(--tx2); margin-top: 2px; }
-  input[type=text], input[type=tel], input[type=email], input[type=date], input[type=password], select, textarea { width: 100%; margin-top: 8px; font: inherit; color: var(--ink); padding: 11px 12px; border: 1px solid #CFC7B6; border-radius: 8px; background: #fff; }
-  textarea { min-height: 80px; }
-  input:focus, select:focus, textarea:focus { outline: 3px solid var(--y); outline-offset: 0; border-color: var(--ink); }
-  .opts { margin-top: 6px; }
-  .opts label { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 0; font-weight: 400; cursor: pointer; }
-  .opts input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--ink); flex: none; }
-  .err { display: block; color: var(--err); font-size: 14px; margin-top: 4px; }
-  .lock { margin-top: 8px; padding: 10px 12px; background: var(--bg2); font-size: 14px; color: var(--tx2); }
-  .rrn { display: flex; gap: 8px; align-items: center; }
-  .rrn input { flex: 1; }
-  .rrn button { margin-top: 8px; min-height: 44px; padding: 0 12px; font: inherit; border: 1px solid #CFC7B6; border-radius: 8px; background: #fff; cursor: pointer; flex: none; }
-  .consent { white-space: pre-line; font-size: 15px; color: var(--ink); background: var(--bg2); padding: 14px 16px; margin-top: 8px; }
-  .submit { margin-top: 28px; width: 100%; min-height: 52px; font: inherit; font-size: 17px; font-weight: 700; border: 0; border-radius: 10px; background: var(--y); color: var(--ink); cursor: pointer; }
+  html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: 16px; line-height: 1.65; color: var(--ink); background: var(--bg); word-break: keep-all; overflow-wrap: anywhere; }
+  a { color: inherit; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* 머리 */
+  .top { background: var(--card); border-bottom: 1px solid var(--line); }
+  .top .wrap { padding-top: 14px; padding-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { font-weight: 700; font-size: 15px; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+  .brand i { width: 10px; height: 10px; border-radius: 50%; background: var(--y); box-shadow: 0 0 0 3px var(--y-soft); }
+  .top a.call { font-size: 14px; color: var(--tx2); text-decoration: none; padding: 8px 0; }
+
+  .hero { padding: 36px 0 8px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--tx2); margin: 0 0 10px; }
+  h1 { font-size: clamp(26px, 6.4vw, 34px); line-height: 1.3; letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+  .lead { font-size: 17px; margin: 0 0 22px; color: var(--ink); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin: 0 0 18px; }
+  .facts div { background: var(--card); padding: 14px 16px; }
+  .facts b { display: block; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+  .facts span { font-size: 13px; color: var(--tx2); }
+  .notes { margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--tx2); }
+  .notes li { padding-left: 14px; position: relative; margin-bottom: 6px; }
+  .notes li::before { content: ''; position: absolute; left: 0; top: .72em; width: 5px; height: 1px; background: var(--tx3); }
+
+  /* 단계 막대 */
+  .steps { position: sticky; top: 0; z-index: 5; background: rgba(250, 248, 244, .94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); margin: 24px -16px 0; padding: 0 16px; }
+  .steps ol { list-style: none; margin: 0 auto; padding: 0; max-width: 608px; display: grid; grid-template-columns: repeat(5, 1fr); }
+  .steps a { display: block; text-align: center; padding: 12px 2px 10px; font-size: 13px; color: var(--tx3); text-decoration: none; border-bottom: 3px solid transparent; min-height: 44px; }
+  .steps a b { display: block; font-size: 11px; letter-spacing: .06em; }
+  .steps a[aria-current="step"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--y-line); }
+
+  /* 구역 */
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .sec { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 18px 4px; margin-top: 20px; }
+  legend { float: left; width: 100%; padding: 18px 0 6px; display: flex; align-items: baseline; gap: 10px; }
+  legend + * { clear: both; }
+  legend .no { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--y); border-radius: 999px; padding: 1px 9px; }
+  legend .tt { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+
+  .q { padding: 16px 0 18px; border-top: 1px solid var(--line); }
+  .q:first-of-type { border-top: 0; }
+  .q > label, .q > .lab { display: block; font-weight: 700; font-size: 16px; }
+  .req { color: var(--err); font-weight: 500; font-size: 12px; margin-left: 6px; vertical-align: 1px; }
+  .help { display: block; font-size: 14px; color: var(--tx2); margin-top: 3px; }
+
+  input[type=text], input[type=tel], input[type=email], input[type=date], input[type=password], select {
+    width: 100%; min-height: 50px; margin-top: 10px; font: inherit; color: var(--ink); padding: 11px 14px;
+    border: 1.5px solid var(--field); border-radius: var(--r); background: var(--card); transition: border-color .15s, box-shadow .15s; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--tx2) 50%), linear-gradient(135deg, var(--tx2) 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+  input::placeholder { color: var(--tx3); }
+  input[readonly] { background: var(--bg); }
+  input:focus, select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px rgba(255, 209, 92, .55); }
+  [aria-invalid="true"] { border-color: var(--err) !important; }
+
+  .row { display: flex; gap: 8px; align-items: stretch; }
+  .row input { flex: 1; min-width: 0; }
+  .btn2 { margin-top: 10px; min-height: 50px; padding: 0 16px; font: inherit; font-weight: 500; color: var(--ink); border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--card); cursor: pointer; flex: none; transition: background .15s; }
+  .btn2:hover { background: var(--y-soft); }
+  .btn2:focus-visible, .submit:focus-visible, .steps a:focus-visible, .small:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* 고르기 타일 */
+  .opts { display: grid; gap: 8px; margin-top: 10px; }
+  .opts.c2 { grid-template-columns: 1fr 1fr; }
+  .opts.c3 { grid-template-columns: repeat(3, 1fr); }
+  .opts label { position: relative; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 12px 14px; border: 1.5px solid var(--field); border-radius: var(--r); background: var(--card); font-weight: 500; cursor: pointer; transition: border-color .15s, background .15s; }
+  .opts label:hover { border-color: var(--ink); }
+  .opts input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); flex: none; }
+  .opts label:has(input:checked) { border-color: var(--ink); background: var(--y-soft); box-shadow: inset 0 0 0 1px var(--ink); }
+  .opts label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .opts.c3 label { justify-content: center; }
+  .opts .two { display: flex; flex-direction: column; gap: 2px; }
+  .opts .two small { font-size: 14px; font-weight: 400; color: var(--tx2); line-height: 1.5; }
+  .opts label.top-align { align-items: flex-start; }
+  .opts label.top-align input { margin-top: 3px; }
+
+  .lock { display: flex; gap: 10px; margin: 12px 0 0; padding: 12px 14px; border-radius: var(--r); background: #F1F5EF; color: #2B3A2B; font-size: 14px; }
+  .lock svg { flex: none; margin-top: 2px; }
+
+  .consent { margin: 0 0 4px; padding: 14px 16px; border-radius: var(--r); background: var(--bg); border: 1px solid var(--line); font-size: 14px; color: var(--tx2); white-space: pre-line; max-height: 220px; overflow: auto; }
+
+  .sigbox { position: relative; margin-top: 10px; }
+  #sig { display: block; width: 100%; height: 170px; border: 1.5px solid var(--field); border-radius: var(--r); background: var(--card); touch-action: none; cursor: crosshair; }
+  .sigbox::after { content: ''; position: absolute; left: 20px; right: 20px; bottom: 44px; border-bottom: 1px solid var(--line); pointer-events: none; }
+  .sigbox .ph { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-60%); text-align: center; color: var(--tx3); font-size: 15px; pointer-events: none; }
+  .sigbox.signed .ph { display: none; }
+  .small { margin-top: 8px; min-height: 44px; padding: 0 14px; font: inherit; font-size: 14px; color: var(--tx2); border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  .err { display: block; color: var(--err); font-size: 14px; font-weight: 500; margin-top: 6px; }
+  #summary { margin-top: 20px; padding: 14px 16px; border-radius: var(--r); border: 1.5px solid var(--err); background: var(--err-bg); }
+  #summary ul { margin: 6px 0 0; padding-left: 18px; }
+
+  .submit { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; width: 100%; min-height: 56px; font: inherit; font-size: 17px; font-weight: 700; border: 0; border-radius: 12px; background: var(--y); color: var(--ink); cursor: pointer; box-shadow: 0 1px 0 var(--y-line); transition: filter .15s; }
+  .submit:hover { filter: brightness(.97); }
   .submit[disabled] { opacity: .6; cursor: wait; }
-  #sig { display: block; width: 100%; height: 160px; margin-top: 8px; border: 1px dashed #A89E8A; border-radius: 8px; background: #fff; touch-action: none; cursor: crosshair; }
-  .small { margin-top: 8px; min-height: 40px; padding: 0 14px; font: inherit; font-size: 15px; border: 1px solid #CFC7B6; border-radius: 8px; background: #fff; cursor: pointer; }
-  #summary { margin-top: 16px; padding: 12px 14px; border-left: 4px solid var(--err); background: #FDF3F2; }
-  #done h2 { font-size: 22px; }
+  .after { text-align: center; font-size: 13px; color: var(--tx3); margin: 10px 0 0; }
+
+  #done { text-align: center; padding: 64px 8px 24px; }
+  #done .ok { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: var(--y); display: grid; place-items: center; }
+  #done h2 { font-size: 26px; margin: 0 0 14px; }
+  #done p { color: var(--tx2); margin: 0 0 8px; }
+
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--tx3); }
   [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  @media (min-width: 560px) { .sec { padding: 8px 28px 6px; } .opts.amt { grid-template-columns: repeat(3, 1fr); } }
 </style>
 <!-- 주소 찾기: 카카오(다음) 우편번호 서비스(무료). 2026-12-03 담당자 승인으로 외부 스크립트 예외 -->
 <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <span class="brand"><i aria-hidden="true"></i>송국클럽하우스</span>
+  <a class="call" href="tel:051-747-0578">후원 문의 051-747-0578</a>
+</div></header>
+
 <div class="wrap">
-
   <form id="f" novalidate>
-  <h1>송국클럽하우스 정기후원 참여하기</h1>
-  <div class="intro">
+  <section class="hero">
+    <p class="eyebrow">정기후원 신청서</p>
+    <h1>송국클럽하우스 정기후원 참여하기</h1>
     <p class="lead">정기후원은 정신장애인이 지역사회에서 존중받으며 살아가는데 큰 힘이 됩니다. 지금, 송국클럽하우스와 함께 하세요!</p>
-    <p>※ 후원금은 클럽하우스모델, 고용 및 직업재활, 평생교육, 문화·예술·여가·체육활동, 지역사회 거주·치료·재활 등 통합지원, 가족에 대한 정보제공 등 정신장애인의 삶이 지역사회에서 존중받으며 살아가도록 돕는데 사용됩니다.</p>
-    <p>※ 후원금은 「소득세법」 34조 및 59조에 의거하여 연말정산시 지정기부금으로 기부금액의 15% 세액공제(단, 공제한도는 소득금액의 30%) 혜택을 받으실 수 있습니다.</p>
-    <p>※ 후원관련문의 <a href="tel:051-747-0578">051-747-0578</a></p>
-  </div>
+    <div class="facts">
+      <div><b>15%</b><span>연말정산 세액공제</span></div>
+      <div><b>매월</b><span>CMS 자동이체</span></div>
+    </div>
+    <ul class="notes">
+      <li>후원금은 클럽하우스모델, 고용 및 직업재활, 평생교육, 문화·예술·여가·체육활동, 지역사회 거주·치료·재활 등 통합지원, 가족에 대한 정보제공 등 정신장애인의 삶이 지역사회에서 존중받으며 살아가도록 돕는데 사용됩니다.</li>
+      <li>후원금은 「소득세법」 34조 및 59조에 의거하여 연말정산시 지정기부금으로 기부금액의 15% 세액공제(단, 공제한도는 소득금액의 30%) 혜택을 받으실 수 있습니다.</li>
+      <li>후원관련문의 <a href="tel:051-747-0578">051-747-0578</a></li>
+    </ul>
+  </section>
 
-  <fieldset>
-    <legend>신청인 정보</legend>
-    <div class="q"><label for="name">신청인<span class="req">필수</span></label><span class="help">※ 후원자님의 실명을 기재 바랍니다.</span><input id="name" type="text" autocomplete="name" maxlength="40" required></div>
+  <nav class="steps" aria-label="신청 단계">
+    <ol>
+      <li><a href="#s1"><b>01</b>신청인</a></li>
+      <li><a href="#s2"><b>02</b>후원</a></li>
+      <li><a href="#s3"><b>03</b>계좌</a></li>
+      <li><a href="#s4"><b>04</b>동의</a></li>
+      <li><a href="#s5"><b>05</b>서명</a></li>
+    </ol>
+  </nav>
+
+  <fieldset class="sec" id="s1">
+    <legend><span class="no">01</span><span class="tt">신청인 정보</span></legend>
+    <div class="q"><label for="name">신청인<span class="req">필수</span></label><span class="help">후원자님의 실명을 기재 바랍니다.</span><input id="name" type="text" autocomplete="name" maxlength="40" required></div>
     <div class="q"><label for="birth">신청인의 생년월일(YY/MM/DD)<span class="req">필수</span></label><input id="birth" type="text" inputmode="numeric" placeholder="예: 85/03/21" maxlength="8" required></div>
     <div class="q"><label for="rrn">주민등록번호<span class="req">필수</span></label>
       <span class="help">CMS 자동이체 등록과 기부금영수증 발급에 필요해요.</span>
-      <div class="rrn"><input id="rrn" type="password" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="- 없이 13자리" aria-describedby="rrnLock"><button type="button" id="rrnShow" aria-pressed="false">보기</button></div>
-      <p class="lock" id="rrnLock">입력하신 주민등록번호와 계좌번호는 <b>이 화면에서 바로 암호화</b>되어 보내져요. 송국클럽하우스 후원 담당자만 열어 볼 수 있어요.</p>
+      <div class="row"><input id="rrn" type="password" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="- 없이 13자리" aria-describedby="rrnLock"><button type="button" class="btn2" id="rrnShow" aria-pressed="false">보기</button></div>
+      <p class="lock" id="rrnLock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>입력하신 주민등록번호와 계좌번호는 <b>이 화면에서 바로 암호화</b>되어 보내져요. 송국클럽하우스 후원 담당자만 열어 볼 수 있어요.</span></p>
     </div>
-    <div class="q"><label for="addrRoad">신청인의 주소<span class="req">필수</span></label><span class="help">※ 「주소 찾기」로 주소를 고른 뒤 상세주소(동·호수)를 입력해 주세요.</span>
-      <div class="rrn"><input id="zip" type="text" readonly placeholder="우편번호" aria-label="우편번호" tabindex="-1"><button type="button" id="findAddr">주소 찾기</button></div>
-      <input id="addrRoad" type="text" autocomplete="street-address" maxlength="140" placeholder="주소 찾기를 눌러 주세요" required>
+    <div class="q"><label for="addrRoad">신청인의 주소<span class="req">필수</span></label><span class="help">「주소 찾기」로 주소를 고른 뒤 상세주소(동·호수)를 입력해 주세요.</span>
+      <div class="row"><input id="zip" type="text" readonly placeholder="우편번호" aria-label="우편번호" tabindex="-1"><button type="button" class="btn2" id="findAddr">주소 찾기</button></div>
+      <input id="addrRoad" type="text" autocomplete="street-address" maxlength="140" placeholder="도로명 주소" aria-label="주소" required>
       <input id="addrDetail" type="text" autocomplete="address-line2" maxlength="60" placeholder="상세주소 (예: 101동 202호)" aria-label="상세주소"></div>
-    <div class="q"><label for="tel">신청인 연락처<span class="req">필수</span></label><span class="help">※ 000-0000-0000</span><input id="tel" type="tel" autocomplete="tel" maxlength="20" required></div>
-    <div class="q"><label for="email">이메일<span class="req">필수</span></label><span class="help">※ 유효한 이메일 주소를 입력해주세요(예. songguk0578@hanmail.net)</span><input id="email" type="email" autocomplete="email" maxlength="100" required></div>
-    <div class="q" role="group" aria-labelledby="newsL"><span class="lab" id="newsL">소식지 수령방법<span class="req">필수</span></span><span class="help">※ 문자를 선택할 경우 기관에서 발송하는 카카오 알림톡으로 송국의 소식을 접할 수 있습니다.</span>
-      <div class="opts" data-name="news" data-multi="1"><label><input type="checkbox" value="우편"> 우편</label><label><input type="checkbox" value="문자(카카오 알림톡)"> 문자(카카오 알림톡)</label></div></div>
+    <div class="q"><label for="tel">신청인 연락처<span class="req">필수</span></label><input id="tel" type="tel" autocomplete="tel" maxlength="20" placeholder="000-0000-0000" required></div>
+    <div class="q"><label for="email">이메일<span class="req">필수</span></label><span class="help">유효한 이메일 주소를 입력해주세요(예. songguk0578@hanmail.net)</span><input id="email" type="email" autocomplete="email" maxlength="100" required></div>
+    <div class="q" role="group" aria-labelledby="newsL"><span class="lab" id="newsL">소식지 수령방법<span class="req">필수</span></span><span class="help">문자를 선택할 경우 기관에서 발송하는 카카오 알림톡으로 송국의 소식을 접할 수 있습니다. 둘 다 고를 수 있어요.</span>
+      <div class="opts c2" data-name="news" data-multi="1"><label><input type="checkbox" value="우편"> 우편</label><label><input type="checkbox" value="문자(카카오 알림톡)"> 문자(카카오 알림톡)</label></div></div>
   </fieldset>
 
-  <fieldset>
-    <legend>후원 내용</legend>
+  <fieldset class="sec" id="s2">
+    <legend><span class="no">02</span><span class="tt">후원 내용</span></legend>
     <div class="q" role="radiogroup" aria-labelledby="kindL"><span class="lab" id="kindL">참여후원종류<span class="req">필수</span></span>
       <div class="opts" data-name="kind">
-        <label><input type="radio" name="kind" value="지정후원"> 지정후원 - 송국회원이 쾌적하고 존중받는 공간에서 살아갈 수 있도록 월세 및 전세금 등의 공간마련 후원에 동참</label>
-        <label><input type="radio" name="kind" value="비지정후원"> 비지정후원 - 송국회원의 건강한 회복과 재활을 위한 복지사업비 후원에 동참</label>
+        <label class="top-align"><input type="radio" name="kind" value="지정후원"><span class="two">지정후원<small>송국회원이 쾌적하고 존중받는 공간에서 살아갈 수 있도록 월세 및 전세금 등의 공간마련 후원에 동참</small></span></label>
+        <label class="top-align"><input type="radio" name="kind" value="비지정후원"><span class="two">비지정후원<small>송국회원의 건강한 회복과 재활을 위한 복지사업비 후원에 동참</small></span></label>
       </div></div>
-    <div class="q" role="radiogroup" aria-labelledby="amtL"><span class="lab" id="amtL">월 후원금액<span class="req">필수</span></span><span class="help">※ 희망하시는 금액을 정해주세요.</span>
-      <div class="opts" data-name="amount">
+    <div class="q" role="radiogroup" aria-labelledby="amtL"><span class="lab" id="amtL">월 후원금액<span class="req">필수</span></span><span class="help">희망하시는 금액을 정해주세요.</span>
+      <div class="opts c2 amt" data-name="amount">
         <label><input type="radio" name="amount" value="5만원"> 5만원</label><label><input type="radio" name="amount" value="4만원"> 4만원</label><label><input type="radio" name="amount" value="3만원"> 3만원</label><label><input type="radio" name="amount" value="2만원"> 2만원</label><label><input type="radio" name="amount" value="1만원"> 1만원</label>
         <label><input type="radio" name="amount" value="기타"> 기타</label>
       </div><input id="amountEtc" type="text" inputmode="numeric" placeholder="기타 금액(원)" maxlength="12" hidden aria-label="기타 월 후원금액"></div>
-    <div class="q" role="radiogroup" aria-labelledby="dayL"><span class="lab" id="dayL">출금일 (매 월)<span class="req">필수</span></span><span class="help">※ 25일을 선택하시는 경우에는 전산 시스템의 회계처리 과정으로 인해 격달마다 소식지에 이름이 기재될 수 있음을 양해 바랍니다.</span>
-      <div class="opts" data-name="day"><label><input type="radio" name="day" value="5일"> 5일</label><label><input type="radio" name="day" value="14일"> 14일</label><label><input type="radio" name="day" value="25일"> 25일</label></div></div>
+    <div class="q" role="radiogroup" aria-labelledby="dayL"><span class="lab" id="dayL">출금일 (매 월)<span class="req">필수</span></span>
+      <div class="opts c3" data-name="day"><label><input type="radio" name="day" value="5일"> 5일</label><label><input type="radio" name="day" value="14일"> 14일</label><label><input type="radio" name="day" value="25일"> 25일</label></div>
+      <span class="help">25일을 선택하시는 경우에는 전산 시스템의 회계처리 과정으로 인해 격달마다 소식지에 이름이 기재될 수 있음을 양해 바랍니다.</span></div>
   </fieldset>
 
-  <fieldset>
-    <legend>출금 계좌</legend>
+  <fieldset class="sec" id="s3">
+    <legend><span class="no">03</span><span class="tt">출금 계좌</span></legend>
     <div class="q" role="radiogroup" aria-labelledby="holderL"><span class="lab" id="holderL">예금주<span class="req">필수</span></span>
-      <div class="opts" data-name="holder"><label><input type="radio" name="holder" value="본인"> 본인</label><label><input type="radio" name="holder" value="기타"> 기타</label></div>
+      <div class="opts c2" data-name="holder"><label><input type="radio" name="holder" value="본인"> 본인</label><label><input type="radio" name="holder" value="기타"> 기타</label></div>
       <input id="holderEtc" type="text" placeholder="예금주 이름" maxlength="40" hidden aria-label="예금주 이름"></div>
     <div class="q"><label for="bank">납부은행<span class="req">필수</span></label>
       <select id="bank" required><option value="">선택해 주세요</option></select></div>
-    <div class="q"><label for="acct">계좌번호<span class="req">필수</span></label><span class="help">※ 0000-0000-0000000 (암호화되어 보내져요)</span><input id="acct" type="text" inputmode="numeric" autocomplete="off" maxlength="30" required></div>
+    <div class="q"><label for="acct">계좌번호<span class="req">필수</span></label><span class="help">0000-0000-0000000 · 암호화되어 보내져요</span><input id="acct" type="text" inputmode="numeric" autocomplete="off" maxlength="30" required></div>
     <div class="q" role="radiogroup" aria-labelledby="taxL"><span class="lab" id="taxL">연말정산 소득공제 신청<span class="req">필수</span></span>
-      <div class="opts" data-name="tax"><label><input type="radio" name="tax" value="신청합니다"> 신청합니다</label><label><input type="radio" name="tax" value="신청하지 않습니다"> 신청하지 않습니다</label></div></div>
+      <div class="opts c2" data-name="tax"><label><input type="radio" name="tax" value="신청합니다"> 신청합니다</label><label><input type="radio" name="tax" value="신청하지 않습니다"> 신청하지 않습니다</label></div></div>
   </fieldset>
 
-  <fieldset>
-    <legend>개인정보 수집 및 이용 동의</legend>
-    <p class="consent">1. 개인정보
+  <fieldset class="sec" id="s4">
+    <legend><span class="no">04</span><span class="tt">개인정보 수집 및 이용 동의</span></legend>
+    <div class="q"><p class="consent" tabindex="0" aria-label="개인정보 수집 및 이용 안내">1. 개인정보
 - 수집항목: 성명, 주소, 연락처, 이메일 등의 일반적 사항 및 후원계좌
 - 이용목적: 효성 CMS 자동이체를 통한 후원금 수납, 기부금영수증 발급
 
@@ -113,26 +219,34 @@
 3. 개인정보/고유식별정보의 제3자 제공
 - 이용목적: 국세청 연말정산간소화서비스 연계, 소식지 메일링 발송 및 안내문자 등
 
-4. 이용기간: 후원금신청서 제출 후, 후원 종료 까지</p>
+4. 이용기간: 후원금신청서 제출 후, 후원 종료 까지</p></div>
     <div class="q" role="radiogroup" aria-labelledby="agreeL"><span class="lab" id="agreeL">개인정보 수집항목 및 이용목적에 동의하십니까<span class="req">필수</span></span>
       <div class="opts" data-name="agree"><label><input type="radio" name="agree" value="동의합니다."> 동의합니다.</label></div></div>
-    <div class="q"><label for="date">상기 금융거래정보의 제공 및 개인정보의 수집 및 이용, 제3자 제공에 동의하며, CMS 출금이체를 신청합니다.<span class="req">필수</span></label><span class="help">※ 신청 날짜 기재</span><input id="date" type="date" required></div>
-    <div class="q"><label for="sign">후원신청인<span class="req">필수</span></label><span class="help">※ 신청인 본인 이름</span><input id="sign" type="text" maxlength="40" required></div>
-    <div class="q"><span class="lab" id="sigL">서명<span class="req">필수</span></span><span class="help">※ 아래 칸에 손가락이나 마우스로 서명해 주세요. 서명이 어려우시면 051-747-0578로 연락 주세요.</span>
-      <canvas id="sig" width="600" height="200" role="img" aria-labelledby="sigL"></canvas>
-      <button type="button" id="sigClear" class="small">다시 쓰기</button></div>
   </fieldset>
 
-  <div id="summary" role="alert" hidden></div>
+  <fieldset class="sec" id="s5">
+    <legend><span class="no">05</span><span class="tt">신청 및 서명</span></legend>
+    <div class="q"><label for="date">상기 금융거래정보의 제공 및 개인정보의 수집 및 이용, 제3자 제공에 동의하며, CMS 출금이체를 신청합니다.<span class="req">필수</span></label><span class="help">신청 날짜</span><input id="date" type="date" required></div>
+    <div class="q"><label for="sign">후원신청인<span class="req">필수</span></label><span class="help">신청인 본인 이름</span><input id="sign" type="text" maxlength="40" required></div>
+    <div class="q"><span class="lab" id="sigL">서명<span class="req">필수</span></span><span class="help">손가락이나 마우스로 서명해 주세요. 서명이 어려우시면 051-747-0578로 연락 주세요.</span>
+      <div class="sigbox"><canvas id="sig" width="600" height="200" role="img" aria-labelledby="sigL"></canvas><span class="ph" aria-hidden="true">여기에 서명해 주세요</span></div>
+      <button type="button" id="sigClear" class="small">서명 다시 쓰기</button></div>
+  </fieldset>
+
+  <div id="summary" role="alert" tabindex="-1" hidden></div>
   <button class="submit" id="go" type="submit">제출하기</button>
+  <p class="after">제출하시면 3-5일 이내 담당직원이 연락드려요.</p>
   </form>
 
   <section id="done" hidden tabindex="-1">
+    <div class="ok" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F1C18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h2>후원에 감사드립니다.</h2>
-    <p>※ 송국클럽하우스 공동체의 정기후원자가 되어주셔서 감사합니다.</p>
-    <p>※ 후원금은 지역사회를 살아가는 정신장애인의 삶이 회복하는데 사용됩니다.</p>
-    <p>※ 신청 후 3-5일 이내 담당직원이 연락을 드리도록 하겠습니다.</p>
+    <p>송국클럽하우스 공동체의 정기후원자가 되어주셔서 감사합니다.</p>
+    <p>후원금은 지역사회를 살아가는 정신장애인의 삶이 회복하는데 사용됩니다.</p>
+    <p>신청 후 3-5일 이내 담당직원이 연락을 드리도록 하겠습니다.</p>
   </section>
+
+  <footer>송국클럽하우스 · 부산광역시 해운대구 우동1로 57 대영빌딩 · 후원 문의 <a href="tel:051-747-0578">051-747-0578</a></footer>
 </div>
 
 <!-- 시트 프로그램(Apps Script 웹 앱) 주소. 공개 열쇠를 받아 오고, 잠근 신청을 보낸다. 배포 주소가 바뀌면 여기만 고친다 -->
@@ -192,9 +306,21 @@ function sgValidRrn(v) { var d = String(v).replace(/\D/g, ''); if (!/^\d{13}$/.t
   cx.lineWidth = 3; cx.lineCap = cx.lineJoin = 'round'; cx.strokeStyle = '#111';
   function pt(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
   cv.addEventListener('pointerdown', function (e) { drawing = true; cv.setPointerCapture(e.pointerId); var p = pt(e); cx.beginPath(); cx.moveTo(p[0], p[1]); });
-  cv.addEventListener('pointermove', function (e) { if (!drawing) return; var p = pt(e); cx.lineTo(p[0], p[1]); cx.stroke(); signed = true; });
+  cv.addEventListener('pointermove', function (e) { if (!drawing) return; var p = pt(e); cx.lineTo(p[0], p[1]); cx.stroke(); signed = true; cv.parentNode.classList.add('signed'); });
   ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { drawing = false; }); });
-  $('sigClear').addEventListener('click', function () { cx.clearRect(0, 0, cv.width, cv.height); signed = false; });
+  $('sigClear').addEventListener('click', function () { cx.clearRect(0, 0, cv.width, cv.height); signed = false; cv.parentNode.classList.remove('signed'); });
+
+  // 단계 막대: 지금 보고 있는 구역 표시
+  if ('IntersectionObserver' in window) {
+    var links = document.querySelectorAll('.steps a');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('fieldset.sec').forEach(function (sec) { io.observe(sec); });
+  }
 
   function val(id) { return $(id).value.trim(); }
   function pick(name) { var r = document.querySelector('input[name=' + name + ']:checked'); return r ? r.value : ''; }
@@ -202,7 +328,10 @@ function sgValidRrn(v) { var d = String(v).replace(/\D/g, ''); if (!/^\d{13}$/.t
   function fail(el, text, list) {
     var box = el.closest('.q'); var s = document.createElement('span'); s.className = 'err'; s.id = 'err-' + list.length; s.textContent = text;
     box.appendChild(s); if (el.matches('input,select,textarea')) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', s.id); }
-    list.push({ el: el, text: text });
+    var lab = box.querySelector('label, .lab');
+    var name = lab ? lab.textContent.replace('필수', '').trim() : '';
+    if (name.length > 24) name = name.slice(0, 22) + '…'; // 긴 동의 문구는 줄여서
+    list.push({ el: el, text: text, name: name });
   }
 
   $('f').addEventListener('submit', async function (ev) {
@@ -218,10 +347,18 @@ function sgValidRrn(v) { var d = String(v).replace(/\D/g, ''); if (!/^\d{13}$/.t
     if (pick('amount') === '기타' && !/^\d{3,9}$/.test(val('amountEtc').replace(/,/g, ''))) fail($('amountEtc'), '기타 금액을 숫자로 입력해 주세요.', errs);
     if (pick('holder') === '기타' && !val('holderEtc')) fail($('holderEtc'), '예금주 이름을 입력해 주세요.', errs);
     if (!signed) fail(cv, '서명해 주세요.', errs);
+    errs.sort(function (a, b) { return a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1; }); // 화면 순서대로
     var sum = $('summary');
     if (errs.length) {
       sum.innerHTML = '<b>' + errs.length + '곳을 확인해 주세요.</b>';
-      var ul = document.createElement('ul'); errs.forEach(function (e) { var li = document.createElement('li'); li.textContent = e.text; ul.appendChild(li); }); sum.appendChild(ul);
+      var ul = document.createElement('ul');
+      errs.forEach(function (e) {
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#'; a.textContent = (e.name ? e.name + ': ' : '') + e.text;
+        a.addEventListener('click', function (ev) { ev.preventDefault(); e.el.scrollIntoView({ block: 'center' }); if (e.el.focus) e.el.focus({ preventScroll: true }); });
+        li.appendChild(a); ul.appendChild(li);
+      });
+      sum.appendChild(ul);
       sum.hidden = false; (errs[0].el.focus ? errs[0].el : sum).focus(); return;
     }
     sum.hidden = true;
